@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Availability Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="32" cy="12" r="10"/><circle cx="11" cy="21" r="7"/><circle cx="53" cy="21" r="7"/><path d="M16 47q0-22 16-22t16 22zM0 44q0-15 13-14l4 2q-5 5-5 12zM64 44q0-15-13-14l-4 2q5 5 5 12z"/></svg>
+      <div>
+        <h1>Team Availability Tracker</h1>
+        <p>Manage your team's availability in one place.</p>
+      </div>
+      <img src="{{ url_for('static', filename='images/header.png') }}" alt="">
+    </header>
+
+    <section class="summary" aria-live="polite">
+      <div><i class="icon">👥</i>Total Members <strong id="total">–</strong></div>
+      <div><i class="icon yes">✓</i>Available <strong id="available">–</strong></div>
+      <div><i class="icon no">✕</i>Unavailable <strong id="unavailable">–</strong></div>
+    </section>
+
+    <p id="error" role="alert" hidden></p>
+    <p id="loading">Loading team members…</p>
+    <section id="members" aria-label="Team members"></section>
+    <noscript>Please turn on JavaScript to use this page.</noscript>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
